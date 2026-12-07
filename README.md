@@ -1,3 +1,5 @@
+This was made with Grok Build.
+
 # Swash
 
 Swash is a small PDF reader for Windows. Open a document, mark it up, print it, and share a copy. Opening another PDF adds a tab in the window you already have.
