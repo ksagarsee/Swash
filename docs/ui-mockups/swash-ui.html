@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Swash UI mockups</title>
+<script>
+  document.documentElement.dataset.view = new URLSearchParams(location.search).get("v") || "rail";
+</script>
+<style>
+  :root {
+    --ink: #141416;
+    --quiet: #5e584e;
+    --faint: #8a8174;
+    --paper: #fbf7ef;
+    --sheet: #fffdf8;
+    --desk: #e6dfd2;
+    --chrome: #f7f3eb;
+    --line: #e3d9c8;
+    --brass: #e4b43a;
+    --brass-deep: #8a6412;
+    --highlight: rgba(240, 200, 74, 0.55);
+    --blue: #2f6fed;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1440px; height: 900px; overflow: hidden; }
+  body {
+    font-family: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: var(--desk);
+  }
+  button, input { font: inherit; color: inherit; }
+  button { background: none; border: 0; padding: 0; cursor: pointer; }
+  html:not([data-view="rail"]) .rail,
+  html:not([data-view="ruler"]) .ruler,
+  html:not([data-view="margin"]) .margin { display: none; }
+
+  .screen { width: 1440px; height: 900px; display: flex; overflow: hidden; position: relative; }
+  .icon { width: 20px; height: 20px; display: block; }
+  .tool {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: grid; place-items: center; color: var(--ink);
+  }
+  .tool.on { background: var(--brass); }
+  .tool:hover { background: rgba(20, 20, 22, 0.05); }
+  .tool.on:hover { background: var(--brass); }
+
+  .sheet {
+    width: 640px; height: 820px; background: var(--sheet);
+    border-radius: 2px;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.7) inset, 0 24px 60px rgba(48, 36, 18, 0.16);
+    padding: 54px 58px 40px;
+    position: relative; color: var(--ink);
+  }
+  .sheet h1 {
+    font-family: Palatino, "Palatino Linotype", Georgia, serif;
+    font-weight: 500; font-size: 34px; letter-spacing: -0.03em;
+    margin: 0 0 6px;
+  }
+  .sheet .job { color: var(--quiet); font-size: 14px; margin-bottom: 28px; }
+  .row { display: grid; grid-template-columns: 140px 1fr; gap: 8px; padding: 9px 0; border-top: 1px solid #efe7d8; font-size: 16px; }
+  .row span { color: var(--quiet); }
+  .mark { background: var(--highlight); border-radius: 2px; padding: 0 2px; }
+  .scribble { margin-top: 28px; }
+  .note-pin {
+    position: absolute; right: 46px; top: 248px; width: 22px; height: 22px;
+    background: var(--brass); border-radius: 3px 3px 3px 0;
+  }
+  .folio { position: absolute; right: 28px; bottom: 18px; color: var(--faint); font-size: 12px; }
+
+  .swatches { display: flex; gap: 6px; align-items: center; }
+  .dot { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12); }
+  .dot.on { box-shadow: 0 0 0 2px var(--ink); }
+  .widths { display: flex; gap: 2px; align-items: center; }
+  .widths b {
+    min-width: 28px; height: 26px; border-radius: 7px; display: grid; place-items: center;
+    font-size: 13px; font-weight: 600; color: var(--quiet);
+  }
+  .widths b.on { background: var(--ink); color: white; }
+
+  .thumbcol { width: 92px; display: flex; flex-direction: column; gap: 10px; padding-top: 8px; }
+  .thumb {
+    width: 72px; height: 96px; background: white; border-radius: 3px;
+    box-shadow: 0 0 0 1px var(--line); position: relative;
+  }
+  .thumb.on { box-shadow: 0 0 0 2px var(--brass-deep); }
+  .thumb i { position: absolute; left: 8px; right: 8px; height: 3px; background: #efe7d8; border-radius: 2px; }
+  .thumb i:nth-child(1) { top: 16px; } .thumb i:nth-child(2) { top: 26px; width: 70%; }
+  .thumb i:nth-child(3) { top: 36px; } .thumb em { position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-style: normal; font-size: 11px; color: var(--faint); }
+
+  /* RAIL */
+  .rail { background: #efeae1; }
+  .rail-side {
+    width: 72px; height: 900px; background: #f7f3eb;
+    border-right: 1px solid var(--line);
+    display: flex; flex-direction: column; align-items: center; padding: 16px 0 14px; gap: 4px;
+  }
+  .markword {
+    font-family: Palatino, "Palatino Linotype", Georgia, serif;
+    font-size: 13px; letter-spacing: 0.08em; margin-bottom: 12px;
+  }
+  .rail-gap { flex: 1; }
+  .rail-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .top {
+    height: 56px; display: flex; align-items: center; padding: 0 22px; gap: 16px;
+  }
+  .docname { font-size: 15px; font-weight: 600; }
+  .docmeta { color: var(--quiet); font-size: 13px; }
+  .spacer { flex: 1; }
+  .quiet-btn {
+    height: 32px; padding: 0 12px; border-radius: 8px; color: var(--ink); font-size: 13px;
+  }
+  .quiet-btn:hover { background: rgba(20,20,22,0.05); }
+  .stage { flex: 1; display: flex; align-items: flex-start; justify-content: center; gap: 22px; padding: 8px 28px 28px; }
+  .chip {
+    position: absolute; left: 92px; top: 118px;
+    background: #fffdf8; border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(48, 36, 18, 0.1);
+    display: flex; align-items: center; gap: 12px; padding: 8px 12px;
+  }
+  .chip .label { font-size: 12px; color: var(--quiet); width: 28px; }
+  .zoom {
+    position: absolute; right: 28px; bottom: 22px;
+    display: flex; align-items: center; gap: 4px; color: var(--quiet); font-size: 13px;
+  }
+  .zoom b { color: var(--ink); font-weight: 600; min-width: 42px; text-align: center; }
+
+  /* RULER */
+  .ruler { background: var(--desk); }
+  .library {
+    width: 248px; background: #f4efe6; border-right: 1px solid var(--line);
+    padding: 22px 18px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .library h2 {
+    font-family: Palatino, "Palatino Linotype", Georgia, serif;
+    font-size: 28px; font-weight: 500; margin: 0 0 2px; letter-spacing: -0.03em;
+  }
+  .library .rule { width: 28px; height: 3px; background: var(--brass); border-radius: 2px; margin: 8px 0 16px; }
+  .open {
+    height: 36px; border-radius: 10px; background: var(--ink); color: #fbf7ef;
+    font-size: 13px; font-weight: 600; margin-bottom: 18px;
+  }
+  .kicker { font-size: 12px; color: var(--faint); margin: 8px 0; }
+  .recent {
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .recent button {
+    text-align: left; border-radius: 8px; padding: 8px 10px;
+  }
+  .recent button strong { display: block; font-size: 13.5px; font-weight: 600; }
+  .recent button em { font-style: normal; color: var(--faint); font-size: 12px; }
+  .recent button.on { background: white; }
+  .ruler-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .ruler-top { height: 52px; display: flex; align-items: center; padding: 0 22px; gap: 14px; }
+  .ruler-bar {
+    margin: 0 22px; height: 52px; background: #fffdf8; border: 1px solid var(--line);
+    border-radius: 14px; display: flex; align-items: center; padding: 0 8px; gap: 2px;
+  }
+  .ruler-bar .split { width: 1px; height: 22px; background: var(--line); margin: 0 8px; }
+  .ruler-stage { flex: 1; display: flex; justify-content: center; align-items: flex-start; gap: 18px; padding: 22px 22px 0; }
+  .sheet.short { height: 700px; }
+
+  /* MARGIN */
+  .margin { background: #ebe4d6; flex-direction: column; }
+  .margin-top {
+    height: 52px; display: flex; align-items: center; padding: 0 28px; gap: 14px;
+  }
+  .pages { color: var(--quiet); font-size: 13px; }
+  .margin-stage { flex: 1; display: flex; justify-content: center; align-items: flex-start; padding-top: 6px; }
+  .pagewrap { position: relative; }
+  .float-tools {
+    position: absolute; left: -62px; top: 18px;
+    display: flex; flex-direction: column; gap: 2px;
+    background: rgba(255, 253, 248, 0.92);
+    border: 1px solid var(--line); border-radius: 16px; padding: 6px;
+    box-shadow: 0 10px 28px rgba(48, 36, 18, 0.08);
+  }
+  .inkpop {
+    position: absolute; left: -250px; top: 128px;
+    background: #fffdf8; border: 1px solid var(--line); border-radius: 14px;
+    padding: 10px; width: 168px;
+    box-shadow: 0 12px 30px rgba(48, 36, 18, 0.1);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .inkpop .rowline { display: flex; align-items: center; justify-content: space-between; }
+  .inkpop .cap { font-size: 12px; color: var(--quiet); }
+</style>
+</head>
+<body>
+
+<section class="screen rail">
+  <aside class="rail-side">
+    <div class="markword">Sw</div>
+    <button class="tool" title="Select"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 4l5 16 2.2-6.2L19 12z"/></svg></button>
+    <button class="tool" title="Highlight"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 16l8-8 3 3-8 8H5z"/><path d="M4 20h7"/></svg></button>
+    <button class="tool" title="Note"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 5h8l4 4v10H7z"/><path d="M15 5v4h4"/></svg></button>
+    <button class="tool on" title="Draw"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20l4.2-1.1L19 8.2 15.8 5 5.1 15.8z"/></svg></button>
+    <button class="tool" title="Sign"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16c3-6 5 2 8-1s3 4 8 0"/></svg></button>
+    <button class="tool" title="Text field"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 6h12M12 6v12"/></svg></button>
+    <button class="tool" title="Checkbox"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M8 12.5l2.2 2.2L16 9"/></svg></button>
+    <button class="tool" title="Signature field"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M7 14c2-3 3 1 5-.4"/></svg></button>
+    <div class="rail-gap"></div>
+    <button class="tool" title="Find"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="5"/><path d="M15 15l4 4"/></svg></button>
+    <button class="tool" title="Print"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 9V4h10v5"/><rect x="5" y="9" width="14" height="8" rx="2"/><path d="M8 17h8v3H8z"/></svg></button>
+    <button class="tool" title="Share a copy"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="7" cy="12" r="2"/><circle cx="17" cy="7" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 11l6-3M9 13l6 3"/></svg></button>
+  </aside>
+  <div class="rail-main">
+    <header class="top">
+      <div>
+        <div class="docname">Profile Worksheet</div>
+        <div class="docmeta">Page 2 of 6 · unsaved</div>
+      </div>
+      <div class="spacer"></div>
+      <button class="quiet-btn">Save</button>
+      <button class="quiet-btn">Print</button>
+      <button class="quiet-btn">Share a copy</button>
+    </header>
+    <div class="stage">
+      <div class="thumbcol">
+        <div class="thumb"><i></i><i></i><i></i><em>1</em></div>
+        <div class="thumb on"><i></i><i></i><i></i><em>2</em></div>
+        <div class="thumb"><i></i><i></i><i></i><em>3</em></div>
+        <div class="thumb"><i></i><i></i><i></i><em>4</em></div>
+        <div class="thumb"><i></i><i></i><i></i><em>5</em></div>
+        <div class="thumb"><i></i><i></i><i></i><em>6</em></div>
+      </div>
+      <div class="sheet">
+        <h1>Profile worksheet</h1>
+        <div class="job">Job 1842</div>
+        <div class="row"><span>Material</span><div>White oak</div></div>
+        <div class="row"><span>Finish</span><div><span class="mark">Hardwax oil</span></div></div>
+        <div class="row"><span>Thickness</span><div>18 mm</div></div>
+        <div class="row"><span>Edge</span><div>Square</div></div>
+        <svg class="scribble" width="220" height="36" viewBox="0 0 220 36" fill="none" stroke="#141416" stroke-width="2.4" stroke-linecap="round"><path d="M4 24c28-16 40 10 68-2s32 14 60 0 40 8 80-6"/></svg>
+        <div class="note-pin"></div>
+        <div class="folio">2</div>
+      </div>
+    </div>
+    <div class="chip">
+      <span class="label">Ink</span>
+      <div class="swatches">
+        <i class="dot on" style="background:#141416"></i>
+        <i class="dot" style="background:#db2626"></i>
+        <i class="dot" style="background:#f27314"></i>
+        <i class="dot" style="background:#f5b814"></i>
+        <i class="dot" style="background:#1f9442"></i>
+        <i class="dot" style="background:#2163e3"></i>
+        <i class="dot" style="background:#7f3dcc"></i>
+        <i class="dot" style="background:#e6478c"></i>
+      </div>
+      <div class="widths"><b>1</b><b class="on">2</b><b>4</b><b>8</b></div>
+    </div>
+    <div class="zoom"><span>−</span><b>Fit</b><span>+</span></div>
+  </div>
+</section>
+
+<section class="screen ruler">
+  <aside class="library">
+    <h2>Swash</h2>
+    <div class="rule"></div>
+    <button class="open">Open a PDF</button>
+    <div class="kicker">Recent</div>
+    <div class="recent">
+      <button class="on"><strong>Profile Worksheet</strong><em>6 pages</em></button>
+      <button><strong>Hardware schedule</strong><em>2 pages</em></button>
+      <button><strong>Site notes</strong><em>1 page</em></button>
+    </div>
+  </aside>
+  <div class="ruler-main">
+    <header class="ruler-top">
+      <div class="docname">Profile Worksheet</div>
+      <div class="docmeta">Page 2 of 6</div>
+      <div class="spacer"></div>
+      <button class="quiet-btn">Save</button>
+      <button class="quiet-btn">Print</button>
+      <button class="quiet-btn">Share a copy</button>
+    </header>
+    <div class="ruler-bar">
+      <button class="tool" title="Select"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 4l5 16 2.2-6.2L19 12z"/></svg></button>
+      <button class="tool" title="Highlight"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 16l8-8 3 3-8 8H5z"/><path d="M4 20h7"/></svg></button>
+      <button class="tool" title="Note"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 5h8l4 4v10H7z"/><path d="M15 5v4h4"/></svg></button>
+      <button class="tool on" title="Draw"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20l4.2-1.1L19 8.2 15.8 5 5.1 15.8z"/></svg></button>
+      <button class="tool" title="Sign"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16c3-6 5 2 8-1s3 4 8 0"/></svg></button>
+      <button class="tool" title="Text field"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 6h12M12 6v12"/></svg></button>
+      <button class="tool" title="Checkbox"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M8 12.5l2.2 2.2L16 9"/></svg></button>
+      <button class="tool" title="Signature field"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M7 14c2-3 3 1 5-.4"/></svg></button>
+      <div class="split"></div>
+      <span class="label" style="font-size:12px;color:#5e584e;width:28px">Ink</span>
+      <div class="swatches">
+        <i class="dot on" style="background:#141416"></i>
+        <i class="dot" style="background:#db2626"></i>
+        <i class="dot" style="background:#f27314"></i>
+        <i class="dot" style="background:#f5b814"></i>
+        <i class="dot" style="background:#1f9442"></i>
+        <i class="dot" style="background:#2163e3"></i>
+        <i class="dot" style="background:#7f3dcc"></i>
+        <i class="dot" style="background:#e6478c"></i>
+      </div>
+      <div class="widths"><b>1</b><b class="on">2</b><b>4</b><b>8</b></div>
+      <div class="spacer"></div>
+      <button class="tool" title="Rotate"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M19 8a7 7 0 1 1-2-4"/><path d="M19 4v4h-4"/></svg></button>
+      <button class="tool" title="Find"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="5"/><path d="M15 15l4 4"/></svg></button>
+      <div class="zoom" style="position:static"><span>−</span><b>Fit</b><span>+</span></div>
+    </div>
+    <div class="ruler-stage">
+      <div class="thumbcol">
+        <div class="thumb"><i></i><i></i><i></i><em>1</em></div>
+        <div class="thumb on"><i></i><i></i><i></i><em>2</em></div>
+        <div class="thumb"><i></i><i></i><i></i><em>3</em></div>
+        <div class="thumb"><i></i><i></i><i></i><em>4</em></div>
+        <div class="thumb"><i></i><i></i><i></i><em>5</em></div>
+        <div class="thumb"><i></i><i></i><i></i><em>6</em></div>
+      </div>
+      <div class="sheet short">
+        <h1>Profile worksheet</h1>
+        <div class="job">Job 1842</div>
+        <div class="row"><span>Material</span><div>White oak</div></div>
+        <div class="row"><span>Finish</span><div><span class="mark">Hardwax oil</span></div></div>
+        <div class="row"><span>Thickness</span><div>18 mm</div></div>
+        <div class="row"><span>Edge</span><div>Square</div></div>
+        <svg class="scribble" width="220" height="36" viewBox="0 0 220 36" fill="none" stroke="#141416" stroke-width="2.4" stroke-linecap="round"><path d="M4 24c28-16 40 10 68-2s32 14 60 0 40 8 80-6"/></svg>
+        <div class="note-pin"></div>
+        <div class="folio">2</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen margin">
+  <header class="margin-top">
+    <div class="docname">Profile Worksheet</div>
+    <div class="pages">2 / 6</div>
+    <div class="spacer"></div>
+    <button class="quiet-btn">Save</button>
+    <button class="quiet-btn">Print</button>
+    <button class="quiet-btn">Share a copy</button>
+  </header>
+  <div class="margin-stage">
+    <div class="pagewrap">
+      <div class="float-tools">
+        <button class="tool" title="Select"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 4l5 16 2.2-6.2L19 12z"/></svg></button>
+        <button class="tool" title="Highlight"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 16l8-8 3 3-8 8H5z"/><path d="M4 20h7"/></svg></button>
+        <button class="tool" title="Note"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 5h8l4 4v10H7z"/><path d="M15 5v4h4"/></svg></button>
+        <button class="tool on" title="Draw"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20l4.2-1.1L19 8.2 15.8 5 5.1 15.8z"/></svg></button>
+        <button class="tool" title="Sign"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16c3-6 5 2 8-1s3 4 8 0"/></svg></button>
+        <button class="tool" title="Text field"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 6h12M12 6v12"/></svg></button>
+        <button class="tool" title="Checkbox"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M8 12.5l2.2 2.2L16 9"/></svg></button>
+        <button class="tool" title="Signature field"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M7 14c2-3 3 1 5-.4"/></svg></button>
+      </div>
+      <div class="inkpop">
+        <div class="rowline"><span class="cap">Ink</span><div class="widths"><b>1</b><b class="on">2</b><b>4</b><b>8</b></div></div>
+        <div class="swatches">
+          <i class="dot on" style="background:#141416"></i>
+          <i class="dot" style="background:#db2626"></i>
+          <i class="dot" style="background:#f27314"></i>
+          <i class="dot" style="background:#f5b814"></i>
+          <i class="dot" style="background:#1f9442"></i>
+          <i class="dot" style="background:#2163e3"></i>
+          <i class="dot" style="background:#7f3dcc"></i>
+          <i class="dot" style="background:#e6478c"></i>
+        </div>
+      </div>
+      <div class="sheet">
+        <h1>Profile worksheet</h1>
+        <div class="job">Job 1842</div>
+        <div class="row"><span>Material</span><div>White oak</div></div>
+        <div class="row"><span>Finish</span><div><span class="mark">Hardwax oil</span></div></div>
+        <div class="row"><span>Thickness</span><div>18 mm</div></div>
+        <div class="row"><span>Edge</span><div>Square</div></div>
+        <svg class="scribble" width="220" height="36" viewBox="0 0 220 36" fill="none" stroke="#141416" stroke-width="2.4" stroke-linecap="round"><path d="M4 24c28-16 40 10 68-2s32 14 60 0 40 8 80-6"/></svg>
+        <div class="note-pin"></div>
+        <div class="folio">2</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
